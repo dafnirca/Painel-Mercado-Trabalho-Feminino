@@ -20,7 +20,7 @@ coluna adicional, não uma substituição, para permitir ao painel oferecer
 o filtro amplo como padrão e o detalhe técnico como opção secundária.
 
 Como rodar:
-    python src/02_transform.py --input data/raw/rais_agregado_BR_2020_2024.parquet
+    python src/02_transform.py --input data/raw/rais_agregado_BR_2020_2025.parquet
 """
 
 import argparse

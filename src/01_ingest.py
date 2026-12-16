@@ -21,11 +21,11 @@ dentro da própria query do BigQuery reduz o resultado baixado de milhões
 de linhas para, tipicamente, alguns milhares — permitindo trazer o
 Brasil inteiro numa única chamada.
 
-Como rodar (Brasil inteiro, período 2020-2024):
-    python src/01_ingest.py --ano-inicio 2020 --ano-fim 2024
+Como rodar (Brasil inteiro, período 2020-2025):
+    python src/01_ingest.py --ano-inicio 2020 --ano-fim 2025
 
 Como rodar (só alguns estados, útil para testes rápidos):
-    python src/01_ingest.py --ufs RS,SP,BA --ano-inicio 2020 --ano-fim 2024
+    python src/01_ingest.py --ufs RS,SP,BA --ano-inicio 2020 --ano-fim 2025
 """
 
 import argparse

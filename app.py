@@ -1,53 +1,8 @@
-"""
-app.py — Painel interativo do mercado de trabalho feminino no Brasil.
+"""Painel interativo da RAIS; iniciado com ``streamlit run app.py``.
 
-Consome exclusivamente o dataset já agregado e tratado em
-data/processed/rais_consolidado.parquet (uma linha por combinação de
-ano, estado, sexo, faixa etária, raça/cor, setor e faixa salarial, com a
-remuneração média do grupo e a quantidade de vínculos que ela
-representa). Toda média recalculada aqui é PONDERADA por qtd_vinculos —
-nunca uma média simples das médias dos grupos.
-
-NARRATIVA (Início → contexto → visão macro → exploração → comparação)
-    Início              O que é, como usar, de onde vêm os dados, limitações
-    1 · Panorama        Como está o mercado de trabalho feminino hoje?
-    2 · Onde estão      Em que setores e estados as mulheres estão?
-    3 · Quanto ganham   Onde o gap salarial é maior e ele está mudando?
-    4 · Perfil          Idade e raça/cor mudam o quadro?
-    5 · Comparar        Como os setores se comparam lado a lado?
-
-Cada tela abre com uma pergunta e uma frase-resposta gerada a partir dos
-dados filtrados; cada gráfico fica num cartão com título, contexto e uma
-conclusão — assim os gráficos conversam entre si em vez de ficarem soltos.
-
-FILTROS (barra lateral fixa) valem para TODAS as telas. O clique em um
-estado no mapa do Panorama define o "Estado em foco" e filtra o painel
-inteiro (equivale a escolher o estado na barra lateral).
-
-DOIS CONCEITOS DE TEMPO — decisão para não misturar R$ de anos diferentes:
-    Ano de referência     gráficos "de retrato" (mapa, setores, perfil)
-    Período da evolução   apenas os gráficos de linha (evolução no tempo)
-
-Identidade visual — paleta definida pela autora; cada cor tem um papel:
-    Bubblegum Pink  #FF5367 — série "Feminino" (protagonista)
-    Vintage Berry   #81475D — série "Masculino" / comparação
-    Bright Amber    #FDD22B — único acento interativo (estado em foco, destaques)
-    Sweet Salmon    #FF9885 — extremo "baixo" das escalas de cor
-
-AJUSTES PÓS-AVALIAÇÃO (nov/2026) — a partir das respostas do questionário:
-    A1 Contraste do mapa       escala sequencial de 4 tons (claro → rosa → vinho)
-    A2 Gráficos no celular     zoom/arrasto desligados: rolar a tela não deforma o gráfico
-    A3 Filtros no celular      barra lateral começa recolhida em telas pequenas e o botão
-                               de abrir vira um rótulo visível "Filtros"
-    A4 Excesso de texto        chave "Mostrar explicações" e tela Início mais enxuta
-                               (detalhes sobre dados e limitações em seções recolhíveis)
-    A5 Setores                 ajuda indica as 87 divisões CNAE do filtro "Setor específico"
-    C1 Correção                UF "IGNORADO" fora dos rankings por estado (seguia como "menor estado")
-    C2 Correção                rótulo "Código não encontrado" fora das faixas de idade e salário;
-                               raça/cor "Não identificado" fora do ranking da manchete
-
-Como rodar:
-    streamlit run app.py
+Consome o dataset agregado e tratado em
+``data/processed/rais_consolidado.parquet``. As médias recalculadas no painel
+são ponderadas pela quantidade de vínculos representados em cada grupo.
 """
 
 import json
